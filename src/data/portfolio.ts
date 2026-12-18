@@ -198,6 +198,17 @@ export const portfolioData = {
   },
   apps: [
     {
+      title: "Qalb Noor App",
+      icon: "/image/qalbnoor.png",
+      file: "/downloads/qalbnoor.apk",
+      version: "1.0.0",
+      size: "30.0 MB",
+      platform: "Android",
+      active: true,
+      isUpdate: false,
+      date: "25 Nov 2026",
+    },
+    {
       title: "Salatuk App",
       icon: "/image/salatuk_icon.png",
       file: "/downloads/salatuk.apk",
@@ -208,17 +219,7 @@ export const portfolioData = {
       isUpdate: false,
       date: "25 June 2026",
     },
-    {
-      title: "Salatuk App",
-      icon: "/image/qalbnoor.png",
-      file: "/downloads/qalbnoor.apk",
-      version: "1.0.0",
-      size: "30.0 MB",
-      platform: "Android",
-      active: true,
-      isUpdate: false,
-      date: "25 Nov 2026",
-    },
+
     {
       title: "taskmate App",
       icon: "/image/taskmate.png",
