@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { portfolioData } from "@/data/portfolio";
@@ -19,12 +20,46 @@ const LinkedinIcon = ({ className }: { className?: string }) => (
 );
 
 export function Hero() {
+  const roles = portfolioData.hero.roles;
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentRole = roles[roleIndex];
+
+    if (!isDeleting && displayedText === currentRole) {
+      const pauseTimeout = setTimeout(() => {
+        setIsDeleting(true);
+      }, 2000);
+      return () => clearTimeout(pauseTimeout);
+    }
+
+    const timeout = setTimeout(
+      () => {
+        if (!isDeleting) {
+          setDisplayedText(currentRole.slice(0, displayedText.length + 1));
+        } else {
+          const nextText = currentRole.slice(0, displayedText.length - 1);
+          setDisplayedText(nextText);
+          if (nextText === "") {
+            setIsDeleting(false);
+            setRoleIndex((prev) => (prev + 1) % roles.length);
+          }
+        }
+      },
+      isDeleting ? 75 : 130
+    );
+
+    return () => clearTimeout(timeout);
+  }, [displayedText, isDeleting, roleIndex, roles]);
+
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
       {/* Background gradients */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/15 rounded-full blur-[120px] opacity-60 pointer-events-none" />
-      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-blue-600/15 rounded-full blur-[100px] opacity-40 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-indigo-600/15 rounded-full blur-[100px] opacity-40 pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-200 bg-primary/15 rounded-full blur-[120px] opacity-60 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-100 h-100 bg-blue-600/15 rounded-full blur-[100px] opacity-40 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-150 h-150 bg-indigo-600/15 rounded-full blur-[100px] opacity-40 pointer-events-none" />
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
@@ -45,7 +80,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60"
+            className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-linear-to-b from-white to-white/60"
           >
             Hi, I&apos;m {portfolioData.hero.name}
           </motion.h1>
@@ -54,9 +89,17 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-2xl md:text-3xl font-medium text-primary mb-6"
+            className="text-2xl md:text-3xl font-semibold tracking-tight mb-6 min-h-9 md:min-h-11 flex items-center justify-center"
           >
-            {portfolioData.hero.role}
+            <span className="bg-clip-text text-transparent bg-linear-to-r from-primary via-cyan-300 to-blue-400 drop-shadow-[0_0_16px_rgba(0,217,255,0.25)]">
+              {displayedText}
+            </span>
+            <motion.span
+              aria-hidden="true"
+              animate={{ opacity: [1, 0] }}
+              transition={{ duration: 0.7, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
+              className="inline-block w-0.5 md:w-0.75 h-[1.15em] bg-primary ml-1.5 rounded-full shadow-[0_0_10px_rgba(0,217,255,0.8)]"
+            />
           </motion.h2>
 
           <motion.p

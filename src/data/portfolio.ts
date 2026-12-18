@@ -4,8 +4,13 @@ export const portfolioData = {
   hero: {
     name: "Sadik Ali",
     role: "Senior Frontend Developer",
+    roles: [
+      "Senior Frontend Developer",
+      "Web Developer",
+      "Mobile App Developer",
+    ],
     experience: "6.10+ Years Experience",
-    description: "Building world-class, premium digital experiences with modern web technologies.",
+    description: "Building fast, responsive, and user-friendly websites and mobile apps that work smoothly on every screen.",
     coreTech: ["HTML", "CSS", "JavaScript", "React.js", "Next.js", "TypeScript", "Flutter"],
   },
   about: {

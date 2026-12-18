@@ -25,7 +25,7 @@ export function Projects() {
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="group glass-card rounded-3xl overflow-hidden border border-white/5 hover:border-primary/30 transition-all duration-500 hover:shadow-[0_0_40px_rgba(var(--primary),0.1)] flex flex-col"
             >
-              <div className="p-8 flex-grow flex flex-col">
+              <div className="p-8 grow flex flex-col">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 text-primary font-bold text-xl group-hover:scale-110 transition-transform">
                     {project.title.charAt(0)}
@@ -44,7 +44,7 @@ export function Projects() {
                   </div>
                 </div>
 
-                <p className="text-muted-foreground mb-4 flex-grow">
+                <p className="text-muted-foreground mb-4 grow">
                   {project.description}
                 </p>
 

@@ -39,7 +39,7 @@ export default function AppsPage() {
                   </div>
                 )}
               </div>
-              <div className="p-8 flex-grow flex flex-col items-center text-center">
+              <div className="p-8 grow flex flex-col items-center text-center">
                 <div className="w-24 h-24 rounded-3xl bg-primary/10 flex items-center justify-center mb-6 text-5xl border border-primary/20 shadow-lg shadow-primary/5 overflow-hidden relative">
                   {app.icon?.startsWith("/") || app.icon?.startsWith("http") ? (
                     <Image
