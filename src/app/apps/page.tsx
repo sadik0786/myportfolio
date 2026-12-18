@@ -20,7 +20,7 @@ export default function AppsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto mt-12">
           {portfolioData.apps.map((app, idx) => (
             <motion.div
-              key={app.id}
+              key={`${app.title}-${idx}`}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}

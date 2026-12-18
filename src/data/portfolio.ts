@@ -52,7 +52,6 @@ export const portfolioData = {
   ],
   projects: [
     {
-      id: 1,
       title: "5nance.com",
       company: "Innovage Fintech Private Limited",
       description: "Financial services platform offering investment options and portfolio management.",
@@ -65,7 +64,6 @@ export const portfolioData = {
       image: "/projects/5nance.jpg"
     },
     {
-      id: 2,
       title: "5nance AI App",
       company: "Innovage Fintech Private Limited",
       description: "An AI-powered wealth and investing platform designed to provide a smarter, faster, and more transparent investing experience for modern investors.",
@@ -76,7 +74,6 @@ export const portfolioData = {
       ],
     },
     {
-      id: 3,
       title: "TaskMate",
       company: "Personal Project",
       description: "A Human Resource Management System featuring role-based login and comprehensive leave management.",
@@ -87,7 +84,6 @@ export const portfolioData = {
       ],
     },
     {
-      id: 4,
       title: "Salatuk App",
       company: "Personal Project",
       description: "A Prayer Time Tracker featuring prayer time tracking and qibla direction.",
@@ -97,7 +93,15 @@ export const portfolioData = {
       ],
     },
     {
-      id: 5,
+      title: "Qalb Noor App",
+      company: "Personal Project",
+      description: "Collection of daily Duaas, Morning and Evening translation in English, Hindi and Urdu.",
+      tech: ["Flutter"],
+      links: [
+        { label: "Qalb Noor", url: "https://myportfolio-sooty-five-12.vercel.app/apps" },
+      ],
+    },
+    {
       title: "Bollyglow.com",
       company: "Noesis.tech",
       description: "Contributed to frontend development for a beauty and personal care e-commerce platform.",
@@ -107,7 +111,6 @@ export const portfolioData = {
       ],
     },
     {
-      id: 6,
       title: "Corejewellery.com",
       company: "Noesis.tech",
       description: "Contributed to frontend development for a jewellery e-commerce platform with product catalog and checkout flow.",
@@ -117,7 +120,6 @@ export const portfolioData = {
       ],
     },
     {
-      id: 7,
       title: "Nykdbynykaa.com",
       company: "Noesis.tech",
       description: "Contributed to frontend development for a beauty brand's e-commerce website.",
@@ -127,7 +129,6 @@ export const portfolioData = {
       ],
     },
     {
-      id: 8,
       title: "Zoomedia.in",
       company: "Noesis.tech",
       description: "Contributed to frontend development for a client media platform.",
@@ -137,7 +138,6 @@ export const portfolioData = {
       ],
     },
     {
-      id: 9,
       title: "CIFE",
       company: "Idnus Systems & Services Pvt. Ltd",
       description: "Contributed to frontend development for a client media platform.",
@@ -198,7 +198,6 @@ export const portfolioData = {
   },
   apps: [
     {
-      id: 1,
       title: "Salatuk App",
       icon: "/image/salatuk_icon.png",
       file: "/downloads/salatuk.apk",
@@ -210,7 +209,17 @@ export const portfolioData = {
       date: "25 June 2026",
     },
     {
-      id: 2,
+      title: "Salatuk App",
+      icon: "/image/qalbnoor.png",
+      file: "/downloads/qalbnoor.apk",
+      version: "1.0.0",
+      size: "30.0 MB",
+      platform: "Android",
+      active: true,
+      isUpdate: false,
+      date: "25 Nov 2026",
+    },
+    {
       title: "taskmate App",
       icon: "/image/taskmate.png",
       file: "/downloads/taskmate.apk",
@@ -222,7 +231,6 @@ export const portfolioData = {
       date: "07 Sep 2026",
     },
     {
-      id: 3,
       title: "Runzy App",
       icon: "/image/runzy.png",
       file: "/downloads/runzy.apk",
@@ -234,7 +242,6 @@ export const portfolioData = {
       date: "10 June 2026",
     },
     {
-      id: 4,
       title: "Family Wallet App",
       icon: "/image/familywallet.png",
       file: "/downloads/familywallet.apk",
@@ -246,7 +253,6 @@ export const portfolioData = {
       date: "25 June 2026",
     },
     {
-      id: 5,
       title: "ZenHr App",
       icon: "/image/zenhr_logo.png",
       file: "/downloads/zenhr.apk",
@@ -257,7 +263,6 @@ export const portfolioData = {
       isUpdate: false,
     },
     {
-      id: 6,
       title: "MasjidHub App",
       icon: "/image/masjidhub_logo.png",
       file: "/downloads/masjidhub.apk",
@@ -268,7 +273,6 @@ export const portfolioData = {
       isUpdate: false,
     },
     {
-      id: 7,
       title: "ApnaGo App",
       icon: "/image/apnaGo.png",
       file: "/downloads/apnagogo.apk",
