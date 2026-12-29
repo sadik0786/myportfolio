@@ -26,23 +26,39 @@ export function Projects() {
               className="group glass-card rounded-3xl overflow-hidden border border-white/5 hover:border-primary/30 transition-all duration-500 hover:shadow-[0_0_40px_rgba(var(--primary),0.1)] flex flex-col"
             >
               <div className="p-8 grow flex flex-col">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 text-primary font-bold text-xl group-hover:scale-110 transition-transform">
-                    {project.title.charAt(0)}
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 text-primary font-bold text-xl group-hover:scale-110 transition-transform">
+                      {project.title.charAt(0)}
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-bold mb-1 text-foreground group-hover:text-primary transition-colors">
+                        {project.title}
+                      </h3>
+
+                      {project.company && (
+                        <div className="text-xs font-medium text-primary/80 uppercase tracking-wider">
+                          {project.company}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
-                  <div>
-                    <h3 className="text-xl font-bold mb-1 text-foreground group-hover:text-primary transition-colors">
-                      {project.title}
-                    </h3>
-
-                    {project.company && (
-                      <div className="text-xs font-medium text-primary/80 uppercase tracking-wider">
-                        {project.company}
-                      </div>
-                    )}
-                  </div>
+                  {project.featured && (
+                    <span className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-semibold uppercase tracking-wider border border-primary/20 shrink-0">
+                      Featured
+                    </span>
+                  )}
                 </div>
+
+                {project.category && (
+                  <div className="mb-3">
+                    <span className="inline-block px-2.5 py-0.5 rounded-md bg-white/5 text-xs font-medium text-muted-foreground border border-white/5">
+                      {project.category}
+                    </span>
+                  </div>
+                )}
 
                 <p className="text-muted-foreground mb-4 grow">
                   {project.description}

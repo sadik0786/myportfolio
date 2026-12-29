@@ -28,7 +28,7 @@ export function Skills() {
 
   return (
     <section id="skills" className="py-12 md:py-24 bg-card/30 relative">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent pointer-events-none" />
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <SectionHeading
@@ -48,7 +48,7 @@ export function Skills() {
             >
               <h3 className="text-xl font-bold mb-6 text-foreground group-hover:text-primary transition-colors flex items-center gap-3">
                 <span className="w-2 h-8 rounded-full bg-primary/20 block" />
-                {category}
+                {category.replace(/_/g, " ")}
               </h3>
 
               <div className="flex flex-wrap gap-2">

@@ -54,6 +54,16 @@ export function Experience() {
                     <p className="text-muted-foreground leading-relaxed">
                       {exp.description}
                     </p>
+                    {"responsibilities" in exp && exp.responsibilities && exp.responsibilities.length > 0 && (
+                      <ul className="mt-4 space-y-2 text-sm text-muted-foreground text-left border-t border-white/5 pt-4">
+                        {exp.responsibilities.map((item, itemIdx) => (
+                          <li key={itemIdx} className="flex items-start gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
               </motion.div>
