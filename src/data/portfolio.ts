@@ -332,7 +332,7 @@ export const portfolioData = {
       icon: "/image/qalbnoor.png",
       file: "/downloads/qalbnoor.apk",
       version: "1.0.0+2",
-      size: "30.0 MB",
+      size: "33.4 MB",
       platform: "Android",
       active: true,
       isUpdate: true,
